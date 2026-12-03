@@ -1,56 +1,181 @@
-# Your Mobile — Receipt Generator
+# 📱 Your Mobile — Smart Invoice & Sales Monitoring System
 
-Next.js 16 + Tailwind CSS 4 + Zustand. Isme koi backend ya database nahi hai. Saara data browser ke **localStorage** mein ek array ki shakal mein save hota hai.
+A modern, lightning-fast invoice and receipt platform built for local mobile phone shops.
+Generate branded receipts in seconds, track every sale, and keep a searchable history of every device sold (IMEI, PTA status and warranty included), all without a server or database.
 
-## Chalane ka tareeqa
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwind-css&logoColor=white)
+![Zustand](https://img.shields.io/badge/State-Zustand-orange)
+![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-black?logo=vercel)
+
+---
+
+## ✨ Why this project?
+
+Most local mobile shops still write receipts by hand or edit image templates manually. That is slow, error-prone and impossible to search later.
+**Your Mobile** turns this into a one-minute digital workflow:
+
+1. Enter the customer and device details
+2. Watch the branded receipt update live
+3. Download it as an image and send it on WhatsApp, or print it
+
+Every receipt is saved automatically, so the shop owner always has a full sales record.
+
+---
+
+## 🚀 Features
+
+### 🧾 Receipt Generation
+- Professional, branded receipt design (logo, contact info, social handles)
+- **WhatsApp group QR code** on every receipt to grow the customer community
+- Mobile-specific fields: **IMEI**, **PTA / Non-PTA status**, color and warranty
+- Multiple items per receipt, with discount and custom notes
+- **Live preview** while typing
+- Automatic receipt numbering (`YM-0001`, `YM-0002`, …)
+
+### 📤 Export & Sharing
+- **One-click PNG download** in high resolution, ready for WhatsApp
+- **Print / Save as PDF** on A4
+
+### 📊 Sales Monitoring
+- Dashboard with **total receipts** and **total sales (PKR)**
+- Full receipt history
+- **Instant search** by customer name, phone number, IMEI or receipt number
+- Open, edit, duplicate or delete any receipt
+
+### 💾 Data & Backup
+- **Zero-backend architecture**: data is persisted in the browser (localStorage)
+- **Export / Import JSON backup** to move data between devices or keep it safe
+- Works instantly with no sign-up, no server costs and no database setup
+
+### 📱 Responsive
+- Works on desktop, tablet and mobile
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| UI | React 19, Tailwind CSS 4 |
+| State & Persistence | Zustand + `persist` middleware (localStorage) |
+| Image Export | html-to-image |
+| QR Codes | qrcode.react |
+| Icons | react-icons |
+| Fonts | Roboto Condensed, Montserrat, Cinzel (via Fontsource) |
+| Hosting | Vercel |
+
+---
+
+## ⚙️ Getting Started
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/Afraz-Hussain/your-mobile-invoice-generator.git
+cd your-mobile-invoice-generator
+
+# 2. Install dependencies
 npm install
-npm run dev      # http://localhost:3000
+
+# 3. Run the development server
+npm run dev
 ```
 
-## Vercel par deploy
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-1. Project GitHub par push karein.
-2. vercel.com par jayein, **Add New → Project**, repo select karein aur **Deploy** dabayein.
-   Koi environment variable nahi chahiye.
+---
 
-Ya CLI se: `npx vercel --prod`
+## 🏪 Customize for Your Shop
 
-## Apni shop ki details
+All shop details live in a single file: **`src/lib/shop.js`**
 
-`src/lib/shop.js` mein phone, address, social handle, **WhatsApp group link** (isi link se QR code banta hai), receipt prefix (`YM-0001`) aur footer text change karein.
+```js
+export const SHOP = {
+  name: "Your Mobile",
+  phone: "0303-8491113",
+  addressLines: ["Fazal Trade Center,", "Gulberg 3, Lahore."],
+  socialHandle: "@yourmobilepk",
+  whatsappGroupLink: "https://chat.whatsapp.com/...", // used to generate the QR code
+  invoicePrefix: "YM",
+  footerNote: "Thank you for shopping with Your Mobile",
+};
+```
 
-## Features
+Change these values and the receipt design updates everywhere.
 
-- Live preview ke saath receipt form (multiple items, PTA status, IMEI, warranty, discount, note)
-- **Download PNG**: high-quality image jo WhatsApp par bhej sakte hain
-- **Print / PDF**: A4 par print ya "Save as PDF"
-- Saari receipts ki list: search (naam, phone, IMEI, receipt #), open/edit, copy, delete
-- Receipt number khud ba khud lagta hai (YM-0001, YM-0002, ...)
-- **Export / Import backup** (JSON file)
+---
 
-## Data kahan save hota hai?
+## ☁️ Deploy on Vercel
 
-localStorage key: `your-mobile-invoices`
+1. Push the project to GitHub
+2. Go to [vercel.com](https://vercel.com) → **Add New → Project**
+3. Import the repository and click **Deploy**
+
+No environment variables are required.
+
+---
+
+## 🗂️ Project Structure
+
+```
+src/
+├── app/
+│   ├── page.js               # Dashboard: sales overview & receipt history
+│   ├── layout.js             # Root layout & fonts
+│   ├── globals.css           # Tailwind + print styles
+│   └── editor/
+│       ├── page.js           # Editor route
+│       └── EditorClient.js   # Form + live preview + export actions
+├── components/
+│   ├── Receipt.js            # Branded receipt template
+│   ├── InvoiceForm.js        # Customer, device & pricing form
+│   └── ScaledPreview.js      # Responsive live preview
+└── lib/
+    ├── shop.js               # Shop configuration
+    ├── store.js              # Zustand store with localStorage persistence
+    └── format.js             # Currency, date & total helpers
+```
+
+---
+
+## 🔐 How Data Is Stored
+
+Receipts are stored in the browser under the localStorage key `your-mobile-invoices`:
 
 ```json
-{ "state": { "invoices": [ ... ], "counter": 12 }, "version": 0 }
+{
+  "state": {
+    "invoices": [ /* receipt objects */ ],
+    "counter": 12
+  },
+  "version": 0
+}
 ```
 
-Yeh baatein yaad rakhein:
-- Data **sirf usi browser/device** mein hota hai. Doosre computer ya mobile par yeh data nazar nahi aayega.
-- Browser history ya data clear karne se receipts **delete** ho jati hain.
-- Is liye waqtan fawaqtan **Export backup** karte rahein. Naye device par **Import backup** se saara data wapas aa jata hai.
+> ⚠️ **Note:** Data stays on the device and browser where it was created. Clearing browser data removes it, so use **Export backup** regularly. Use **Import backup** to restore it on another device.
 
-## Files
+---
 
-```
-src/lib/shop.js            ← shop details (yahan edit karein)
-src/lib/store.js           ← Zustand store + localStorage
-src/lib/format.js          ← number/date formatting
-src/components/Receipt.js  ← receipt design
-src/components/InvoiceForm.js
-src/app/page.js            ← receipts list
-src/app/editor/            ← receipt banana/edit karna
-```
+## 🧭 Roadmap
+
+- [ ] 🤖 **AI auto-fill**: paste a WhatsApp message and let AI fill in the receipt
+- [ ] 📈 Sales analytics: daily, weekly and monthly charts, plus top-selling models
+- [ ] 🔁 Duplicate IMEI detection and alerts
+- [ ] ☁️ Cloud sync (Supabase) for multi-device and multi-staff access
+- [ ] 🧑‍💼 Staff accounts and roles
+- [ ] 📲 Send receipts directly via the WhatsApp API
+
+---
+
+## 👨‍💻 Author
+
+**Afraz Hussain**
+Full-stack developer, Next.js · React · Tailwind CSS
+
+---
+
+## 📄 License
+
+This project is available for personal and commercial use by the shop owner. Contact the author for licensing details.
