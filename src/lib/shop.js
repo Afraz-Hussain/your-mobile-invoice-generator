@@ -4,16 +4,15 @@
 export const SHOP = {
   name: "Your Mobile",
   nameLines: ["Your", "Mobile"], // logo ke neeche 2 lines
-  logoLeft: "Y", // black letter
-  logoRight: "M", // gold letter
+  logo: "/logo.png", // public/logo.png — apna logo isi naam se replace kar sakte hain
 
   phone: "0303-8491113",
   addressLines: ["Fazal Trade Center,", "Gulberg 3, Lahore."],
   socialHandle: "@yourmobilepk",
 
-  // QR code isi link se banta hai — apne WhatsApp group ka invite link dalein
-  whatsappGroupLink: "https://chat.whatsapp.com/YOUR-GROUP-INVITE-LINK",
-  qrCaption: "join our WhatsApp group.",
+  // QR code isi link se banta hai (WhatsApp Business link)
+  whatsappLink: "https://wa.me/message/IYUYHLNX7ZLRL1?src=qr",
+  qrCaption: "WhatsApp business account",
 
   invoicePrefix: "YM", // receipt number: YM-0001, YM-0002 ...
   currency: "PKR",

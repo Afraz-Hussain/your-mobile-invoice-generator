@@ -11,11 +11,26 @@ body {
 }
 
 /* Print: sirf receipt print ho, A4 page par fit */
+/* Print: sirf receipt print ho, A4 page par fit */
 @page {
-  size: A4 portrait;
-  margin: 8mm;
+  size: A4 landscape;
+  margin: 6mm;
 }
 
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .print-area {
+    zoom: 0.96; /* 1050 x 742 receipt -> A4 landscape */
+  }
+  .print-area,
+  .print-area * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
 @media print {
   html,
   body {
